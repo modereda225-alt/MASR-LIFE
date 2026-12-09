@@ -11,6 +11,9 @@ permissions:
 jobs:
   android:
     runs-on: ubuntu-latest
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -21,11 +24,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Android SDK packages
-        run: sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Download Godot
         run: |
@@ -40,10 +42,8 @@ jobs:
           unzip -q Godot_v4.3.3-stable_export_templates.tpz -d /tmp/godot-templates
           cp -r /tmp/godot-templates/templates/. ~/.local/share/godot/export_templates/4.3.3.stable/
 
-      - name: Configure Android SDK paths
+      - name: Configure Android debug signing
         run: |
-          mkdir -p ~/.config/godot
-          printf '[gd_resource]\n' > /tmp/unused
           mkdir -p ~/.android
           keytool -genkeypair -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
 
@@ -51,8 +51,6 @@ jobs:
         run: ./Godot_v4.3.3-stable_linux.x86_64 --headless --editor --path . --quit
 
       - name: Export debug APK
-        env:
-          ANDROID_HOME: ${{ env.ANDROID_HOME }}
         run: |
           mkdir -p build
           ./Godot_v4.3.3-stable_linux.x86_64 --headless --path . --export-debug "Android" build/MASR-LIFE-debug.apk
