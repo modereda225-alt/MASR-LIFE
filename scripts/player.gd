@@ -32,6 +32,10 @@ func _physics_process(delta: float) -> void:
 	var input_vector := Vector2.ZERO
 	input_vector.x = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
 	input_vector.y = Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
+	if Input.is_key_pressed(KEY_D): input_vector.x += 1.0
+	if Input.is_key_pressed(KEY_A): input_vector.x -= 1.0
+	if Input.is_key_pressed(KEY_S): input_vector.y += 1.0
+	if Input.is_key_pressed(KEY_W): input_vector.y -= 1.0
 	if touch_vector.length() > 0.08:
 		input_vector = touch_vector
 	input_vector = input_vector.limit_length(1.0)
