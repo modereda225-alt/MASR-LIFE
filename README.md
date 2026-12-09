@@ -27,3 +27,6 @@
 6. تصميم بنية اللعب الجماعي والخوادم قبل إطلاق الأونلاين.
 
 **مهم:** هذه النسخة هي أساس تقني أولي. لا تحتوي بعد على قيادة سيارات أو أونلاين أو محتوى نهائي واقعي.
+
+## Android build
+The Android APK build is automated with GitHub Actions using the workflow at `.github/workflows/android-apk.yml`.
