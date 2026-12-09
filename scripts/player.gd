@@ -25,8 +25,8 @@ func _input(event: InputEvent) -> void:
 			active_finger = -1
 			touch_vector = Vector2.ZERO
 	elif event is InputEventScreenDrag and event.index == active_finger:
-		var delta := (event.position - touch_start) / 85.0
-		touch_vector = Vector2(clampf(delta.x, -1.0, 1.0), clampf(delta.y, -1.0, 1.0))
+		var drag_delta: Vector2 = (event.position - touch_start) / 85.0
+		touch_vector = Vector2(clampf(drag_delta.x, -1.0, 1.0), clampf(drag_delta.y, -1.0, 1.0))
 
 func _physics_process(delta: float) -> void:
 	var input_vector := Vector2.ZERO
