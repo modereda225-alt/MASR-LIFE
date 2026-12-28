@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080b0d"><title>ظل المدينة المنسية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<main id="game"><canvas id="world"></canvas>
+<div class="grain"></div><div class="shade"></div>
+<section id="intro" class="intro">
+<div class="intro-kicker">تجربة بقاء سينمائية ثلاثية الأبعاد</div>
+<div class="sigil">◈</div><h1>ظل المدينة<br><span>المنسية</span></h1>
+<p>حين يصمت العالم… تبدأ الحكاية</p>
+<div class="intro-actions"><button id="start">ابدأ الرحلة</button><button id="skip" class="skip" hidden>تخطي المقدمة ←</button></div>
+<div class="intro-progress"><i id="progress"></i></div>
+<div class="intro-foot">A FORGOTTEN CITY • CHAPTER 01</div>
+</section>
+<header class="hud" id="hud" hidden><div><b>ظل المدينة المنسية</b><small id="zone">الحي القديم</small></div><button id="mute" aria-label="كتم الصوت">🔊</button></header>
+<div class="mission" id="mission" hidden><span>الفصل الأول</span><b>استكشف المدينة المهجورة</b><small>تحرك داخل الأزقة واكتشف ما تخفيه الظلال</small></div>
+<div class="controls" id="controls" hidden><div id="stick" class="stick"><i></i></div><div class="keys"><button id="forward">▲</button><div><button id="left">◀</button><button id="back">▼</button><button id="right">▶</button></div></div></div>
+<div class="hint" id="hint" hidden>استخدم عصا التحكم أو أزرار الحركة لاستكشاف المدينة</div>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body></html>
